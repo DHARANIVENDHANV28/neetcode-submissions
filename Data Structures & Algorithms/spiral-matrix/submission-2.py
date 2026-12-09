@@ -1,0 +1,23 @@
+class Solution:
+    def spiralOrder(self, matrix: List[List[int]]) -> List[int]:
+        ROWS,COLS = len(matrix),len(matrix[0])
+        r,c,d = 0,0,0
+        direction = [(0,1),(1,0),(0,-1),(-1,0)]
+        visited = set()
+        res = []
+        while len(visited) != ROWS*COLS:
+            visited.add((r,c))
+            res.append(matrix[r][c])
+            dr,dc = direction[d%4]
+            nr,nc = r+dr, c+dc
+            if nr<0 or nr>=ROWS or nc<0 or nc>=COLS or (nr,nc) in visited:
+                d += 1
+                dr,dc = direction[d%4]
+                r,c = r+dr,c+dc
+            else:
+                r,c = r+dr, c+dc
+        return res
+        
+
+
+        
